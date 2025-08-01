@@ -1,0 +1,28 @@
+{
+  "name": "hulu",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "ajax": "^0.0.4",
+    "axios": "^1.11.0",
+    "crypto-js": "^4.2.0",
+    "jsencrypt": "^3.3.2",
+    "vue": "^3.5.17"
+  },
+  "devDependencies": {
+    "@types/axios": "^0.9.36",
+    "@types/crypto-js": "^4.2.2",
+    "@types/node": "^24.0.12",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@vue/tsconfig": "^0.7.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4",
+    "vue-tsc": "^2.2.12"
+  }
+}
