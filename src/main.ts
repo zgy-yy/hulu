@@ -1,9 +1,8 @@
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
-import { getPlate } from './api/apis';
+import router from './router';
 
 
-createApp(App).mount('#app')
-
-getPlate();
+createApp(App)
+  .use(router).mount('#app')

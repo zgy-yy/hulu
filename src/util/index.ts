@@ -1,18 +1,6 @@
 import CryptoJS from "crypto-js"
 import JSEncrypt from "jsencrypt"
 
-function i(e: string) {
-    if ("string" != typeof e)
-        return "876Abc$#%dsaw>[2";
-    if (e.length > 16)
-        return e.substr(0, 16);
-    if (e.length < 16) {
-        for (var t = Math.ceil(16 / e.length), n = "", a = 0; a < t; ++a)
-            n += e;
-        return n.substr(0, 16)
-    }
-    return e
-}
 
 export function enCode(key: string, data: string): { data: string, key: string | false } {
     if (!key || !data)
@@ -67,6 +55,19 @@ export function deCode(key: string, data: string): string {
     return "";
 }
 
+function i(e: string) {
+    if ("string" != typeof e)
+        return "876Abc$#%dsaw>[2";
+    if (e.length > 16)
+        return e.substr(0, 16);
+    if (e.length < 16) {
+        for (var t = Math.ceil(16 / e.length), n = "", a = 0; a < t; ++a)
+            n += e;
+        return n.substr(0, 16)
+    }
+    return e
+}
+
 
 
 export function randomString(n: number): string {
@@ -76,4 +77,36 @@ export function randomString(n: number): string {
         result += chars.charAt(Math.floor(Math.random() * chars.length));
     }
     return result;
+}
+
+
+
+
+
+
+export function deImage(imgBuffer: ArrayBuffer): Promise<string> {
+    return new Promise(function (t) {
+        var n = new Uint8Array(imgBuffer)
+            , a = function (e) {
+                for (var t = -1, n = 0, a = 0; n < e.byteLength;) {
+                    -1 === t && (t = e[n++]);
+                    var o = 5e3;
+                    -1 === t && (t = e[n++],
+                        --o);
+                    for (var i = 0; i < o && n + i < e.byteLength; ++i)
+                        e[a + i] = e[n + i] ^ t;
+                    n += i,
+                        a += i
+                }
+                return a
+            }(n);
+        t(function (e) {
+            for (var t = "", n = e.byteLength, a = 0; a < n; a++)
+                t += String.fromCharCode(e[a]);
+            return window.btoa(t)
+        }(n = n.slice(0, a)))
+    }
+    ).then(function (e) {
+        return "data:image/png;base64," + e;
+    });
 }

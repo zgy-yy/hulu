@@ -21,6 +21,11 @@ export default defineConfig({
         changeOrigin: true, // 是否改变源地址
         rewrite: (path) => path.replace(/^\/host/, ''), // 重写路径
       },
+       '/img': {
+        target: 'https://v-image-1.fslngzc.com',
+        changeOrigin: true,
+        rewrite: path => path.replace(/^\/img/, '/mback')
+      }
     },
   },
 })
